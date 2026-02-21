@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEPHYR ESPORTS - PUBG Recruitment</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#0f0f0f,#1a1a2e);
+    color:white;
+}
+header{
+    background:#0f3460;
+    padding:20px;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+.container{
+    width:90%;
+    max-width:700px;
+    margin:40px auto;
+    background:#16213e;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 25px #00f2ff;
+}
+h2{
+    text-align:center;
+}
+input, select, textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:5px;
+}
+button{
+    background:#00f2ff;
+    color:black;
+    padding:12px;
+    border:none;
+    width:100%;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:5px;
+}
+button:hover{
+    background:#00c3cc;
+}
+.admin-btn{
+    background:#ff2e63;
+    margin-top:10px;
+}
+.card{
+    background:#0f3460;
+    padding:15px;
+    margin:10px 0;
+    border-radius:5px;
+}
+.accept{
+    background:green;
+    margin-top:5px;
+}
+.reject{
+    background:red;
+    margin-top:5px;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    background:#0f3460;
+    margin-top:40px;
+}
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>ZEPHYR ESPORTS - PUBG Recruitment</header>
+
+<div class="container">
+
+<h2>Player Registration</h2>
+
+<form id="playerForm">
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="text" id="level" placeholder="PUBG Level" required>
+<textarea id="skills" placeholder="Your Skills (Sniper, IGL, Assaulter...)" required></textarea>
+
+<select id="type" required>
+<option value="">Select Player Type</option>
+<option>Competitive Player</option>
+<option>Classic Player</option>
+</select>
+
+<textarea id="experience" placeholder="Your Experience" required></textarea>
+<input type="text" id="phone" placeholder="Your Cell Number" required>
+
+<button type="submit">Submit Application</button>
+</form>
+
+<button class="admin-btn" onclick="adminLogin()">Admin Panel</button>
+
+<p style="margin-top:20px;text-align:center;">
+Contact WhatsApp: <b>0320 2605079</b>
+</p>
+
+</div>
+
+<div class="container hidden" id="adminPanel">
+<h2>Admin Panel</h2>
+<div id="applications"></div>
+</div>
+
+<footer>
+© 2026 ZEPHYR ESPORTS | PUBG Recruitment System
+</footer>
+
+<script>
+
+let applications = JSON.parse(localStorage.getItem("zephyrApps")) || [];
+
+document.getElementById("playerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const player = {
+        name: document.getElementById("name").value,
+        level: document.getElementById("level").value,
+        skills: document.getElementById("skills").value,
+        type: document.getElementById("type").value,
+        experience: document.getElementById("experience").value,
+        phone: document.getElementById("phone").value,
+        status: "Pending"
+    };
+
+    applications.push(player);
+    localStorage.setItem("zephyrApps", JSON.stringify(applications));
+
+    alert("Application Submitted! Admin will review it.");
+    document.getElementById("playerForm").reset();
+});
+
+function adminLogin(){
+    const pass = prompt("Enter Admin Password:");
+    if(pass === "zephyr123"){
+        document.getElementById("adminPanel").classList.remove("hidden");
+        displayApplications();
+    } else {
+        alert("Wrong Password!");
+    }
+}
+
+function displayApplications(){
+    const container = document.getElementById("applications");
+    container.innerHTML = "";
+
+    applications.forEach((app,index)=>{
+        container.innerHTML += `
+        <div class="card">
+            <b>Name:</b> ${app.name}<br>
+            <b>Level:</b> ${app.level}<br>
+            <b>Skills:</b> ${app.skills}<br>
+            <b>Type:</b> ${app.type}<br>
+            <b>Experience:</b> ${app.experience}<br>
+            <b>Phone:</b> ${app.phone}<br>
+            <b>Status:</b> ${app.status}<br>
+            <button class="accept" onclick="updateStatus(${index},'Accepted')">Accept</button>
+            <button class="reject" onclick="updateStatus(${index},'Rejected')">Reject</button>
+        </div>
+        `;
+    });
+}
+
+function updateStatus(index,status){
+    applications[index].status = status;
+    localStorage.setItem("zephyrApps", JSON.stringify(applications));
+    displayApplications();
+}
+
+</script>
+
+</body>
+</html># This is a basic workflow to help you get started with Actions
+
+name: CI
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+
+      # Runs a single command using the runners shell
+      - name: Run a one-line script
+        run: echo Hello, world!
+
+      # Runs a set of commands using the runners shell
+      - name: Run a multi-line script
+        run: |
+          echo Add other actions to build,
+          echo test, and deploy your project.
